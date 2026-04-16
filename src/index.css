@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  
+  --color-bg-primary: #071511;
+  --color-bg-secondary: #0A1C17;
+  --color-accent: #00C98D;
+  --color-accent-hover: #00E7A3;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  section {
+    scroll-margin-top: 80px;
+  }
+
+  body {
+    @apply text-white font-sans antialiased;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(0,255,170,0.12), transparent 35%),
+      radial-gradient(circle at 80% 30%, rgba(0,255,170,0.08), transparent 40%),
+      linear-gradient(135deg, #071511 0%, #0A1C17 40%, #0E2420 100%);
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .glass-card-hover {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(0, 201, 141, 0.3);
+    box-shadow: 0 0 40px rgba(0, 201, 141, 0.15);
+  }
+
+  .mirror-line {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+    transform: rotate(-45deg);
+    pointer-events: none;
+  }
+}
